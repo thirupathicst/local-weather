@@ -14,7 +14,7 @@ const getSummary = async (lat: number, lon: number) => {
 };
 
 const getHourly = async (lat: number, lon: number) => {
-  const _url = `${apiUrl}weather/today?lat=${lat}&lon=${lon}&date=22-06-2026`;
+  const _url = `${apiUrl}weather/today?lat=${lat}&lon=${lon}&date=31-12-2026`;
   const response = await axios.get(_url);
   return response.data;
 }

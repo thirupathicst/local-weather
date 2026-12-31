@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 const useLocationAccess = () => {
     const [location, setLocation] = useState({
         loading: true,
-        coordinates: { latitude: 0, longitude: 0 },
+        coordinates: { latitude: 18.15, longitude: 79.80 },
         error: {},        
     });
     const onSuccess = (location: GeolocationPosition) => {
