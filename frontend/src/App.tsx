@@ -9,7 +9,7 @@ function App() {
 
     const [location, setLocation] = useState('')
     const [city, setCity] = useState('')
-    const [weather, setWeather] = useState([])
+    const [, setWeather] = useState([])
     const [summary, setSummary] = useState([])
     const [hourly, setHourly] = useState([])
 
