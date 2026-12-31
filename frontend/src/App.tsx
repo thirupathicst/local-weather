@@ -28,7 +28,7 @@ function App() {
             getLocationName(geo.coordinates.latitude, geo.coordinates.longitude);
         }
 
-        //handleClick();
+        handleClick();
     }, [geo.coordinates.latitude, geo.coordinates.longitude, geo.loading, geo.error]);
 
 
@@ -89,6 +89,13 @@ function App() {
         });
     }
     
+    const temps = (hourly as any[])
+        .map((h) => Number(h.temperatureC))
+        .filter((t) => !Number.isNaN(t));
+    const maxTemp = temps.length ? Math.max(...temps) : null;
+    const minTemp = temps.length ? Math.min(...temps) : null;
+    const totalRain = (hourly as any[]).reduce((sum, h) => sum + (Number(h.rainfallMm) || 0), 0);
+
     function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
         setLocation(event.target.value)
     }
@@ -130,9 +137,14 @@ function App() {
                         <div className="location">{city}</div>
                         <div className="date">{formattedDate.getDate()}</div>
                         <div className="weather-hero">
-                            68<span className="unit">°C</span>
+                            <span className="unit">
+                                High: {maxTemp ?? '--'}°C
+                            </span>
+                            <span className="unit">
+                                Low: {minTemp ?? '--'}°C
+                            </span>
                         </div>
-                        <div className="condition-badge">🌧️ Light Rain</div>
+                        <div className="condition-badge">🌧️ {totalRain.toFixed(1)} Light Rain</div>
                     </div>
                 </div>
 
@@ -154,7 +166,7 @@ function App() {
                     </div>
                 </div>
 
-                    <div>
+                    <div className="left-panel">
                         <div className="section-title">Today's Details</div>
                         <div className="highlights-grid">
                             <div className="highlight-card">
@@ -172,7 +184,7 @@ function App() {
                         </div>
                     </div>
 
-                    <div>
+                    <div className="right-panel">
                         <div className="section-title">Forecast</div>
                         <div className="forecast-list">
                             {
