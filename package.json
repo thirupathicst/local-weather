@@ -4,7 +4,7 @@
   "description": "weather",
   "license": "ISC",
   "author": "",
-  "type": "commonjs",
+  "type": "module",
   "scripts": {
     "dev:backend": "npm --prefix backend run dev",
     "dev:frontend": "npm --prefix frontend run dev",

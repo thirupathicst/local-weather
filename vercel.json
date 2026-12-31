@@ -1,7 +1,19 @@
 {
   "version": 2,
-  "installCommand": "npm install --include=dev --prefix backend \u0026\u0026  npm install --include=dev --prefix frontend",
-  "buildCommand": "npm --prefix frontend run build",
+  "framework": null,
+  "installCommand": "npm install --include=dev --prefix backend && npm install --include=dev --prefix frontend",
+  "buildCommand": "npm --prefix backend run build && npm --prefix frontend run build",
   "outputDirectory": "frontend/dist",
-  "framework":  null
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "backend/dist/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api" },
+    { "source": "/api-docs", "destination": "/api" },
+    { "source": "/api-docs/:path*", "destination": "/api" },
+    { "source": "/health", "destination": "/api" },
+    { "source": "/status", "destination": "/api" }
+  ]
 }

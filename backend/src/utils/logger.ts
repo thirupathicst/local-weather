@@ -5,7 +5,7 @@ const logger = pino({
   level: process.env.NODE_ENV === 'production' ? 'info' : 'debug',
   
   // Use pretty printing only when coding locally
-  transport: process.env.NODE_ENV !== 'production' 
+  transport: process.env.NODE_ENV !== 'production' && !process.env.VERCEL 
     ? {
         target: 'pino-pretty',
         options: {
